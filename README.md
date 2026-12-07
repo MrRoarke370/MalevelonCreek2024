@@ -46,6 +46,9 @@ Adjusts `DamageInfo` rows to restore pre-nerf Automaton firepower and flinch imp
 
 ---
 
+
+---
+
 ## Installation & Usage
 
 1. **One-Click Import:**
@@ -54,9 +57,9 @@ Adjusts `DamageInfo` rows to restore pre-nerf Automaton firepower and flinch imp
    * Under **03 MODS -> GAMEPLAY** (the top section for synced gameplay mods, above **CLIENT ONLY**), toggle on **Battle for Malevelon Creek (Feb-Apr 2024)**—HellForge automatically compiles the source with its built-in Zig toolchain on first launch.
    * *(Note: Do not keep both an unpacked folder and a `.zip` copy of this mod in `HellForge/mods/` at the same time, or HellForge will skip both due to duplicate mod IDs.)*
 2. **Activate the Historical Campaign (Optional — Galactic War Map & Briefings Only):**
-   * *Note: This step only configures the Galactic War map and Super Destroyer UI—all enemy swaps, patrol cadences, and weapon tuning from Step 1 still apply to Automaton missions even if you skip this.*
-   * Copy `campaign/war-script.json` into your root `HellForge/` folder to display the *Liberation of Malevelon Creek* Major Order (`35` Medal reward) and Severin Sector Alert dispatch on your ship's Galactic War terminal.
-   * In HellForge -> **04 GALACTIC WAR -> Custom Planets**, set **Planet `196` (Malevelon Creek)** to **Automaton** control with modern subfactions disabled so Malevelon Creek is active and selectable on the war map.
+   * *Note: This step only configures the Galactic War map and Super Destroyer UI. All April 2, 2024 enemy swaps (including removing War Striders, Barrager Tanks, and Incineration Corps units), patrol cadences, and weapon tuning from Step 1 still apply to Automaton missions even if you skip this.*
+   * **Extract `war-script.json`:** `Add mods...` does not copy campaign scripts automatically. Double-click the downloaded `.zip` file in File Explorer, open the `campaign/` folder inside it, and copy `war-script.json` into your root `HellForge/` directory (next to `HellForge.exe`). This displays the *Liberation of Malevelon Creek* Major Order (`35` Medal reward) and Severin Sector Alert dispatch on your ship's Galactic War terminal.
+   * **Configure Malevelon Creek:** In HellForge -> **04 GALACTIC WAR -> Custom Planets**, set **Planet `196` (Malevelon Creek)** to **Automaton** control with modern subfaction map overrides disabled so Malevelon Creek is active and selectable on the war map.
 3. **Co-op Multiplayer:**
    * Because `"gameplay": true` is enabled in `hellforge-mod.json`, friends joining your lobby must have the same mod enabled (or accept HellForge's in-game **GET IT** / mod-sync prompt).
 4. **Verify:**
