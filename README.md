@@ -1,2 +1,57 @@
 # MalevelonCreek2024
-Recreate the magic and conditions of the infamous Malevelon Creek battles that raged from February to April 2024.  The trees are speaking binary!
+
+**Author:** MrRoarke370  
+**Version:** 1.0.0  
+**Mod ID:** `mrroarke370.malevelon-creek-2024`  
+**Target Platform:** HellForge for Helldivers 2 (SDK 20)
+
+Recreate the magic and conditions of the infamous Malevelon Creek battles that raged from February to April 2024. The trees are speaking binary!
+
+---
+
+## Scenario & Campaign Setup
+
+* **Target Planet:** Malevelon Creek (Planet Index `196`, Severin Sector) under Automaton occupation.
+* **Historical Timeline:** Replicates the **February–April 2, 2024** campaign era (*Operation Swift Disassembly*), including the April 2 Automaton counterattack reinforcements (**Gunships** and **Factory Striders**).
+* **Custom Galactic War Script (`campaign/war-script.json`):** Adds the *Liberation of Malevelon Creek* Major Order (`35` Medal reward) and Severin Sector dispatches warning of heavy Automaton resistance and frequent Ion Storms.
+
+---
+
+## Mod Features & Functions
+
+### 1. April 2, 2024 Automaton Enemy Roster (`src/creek_roster.c`)
+Removes post-April 2024 units and subfactions via `add_enemy_swap`, replacing them with authentic early-2024 counterparts while keeping Gunships and Factory Striders active:
+* **Barrager Tank** -> **Hulk**
+* **War Strider** -> **Hulk Obliterator**
+* **Reinforced Scout Strider** -> **Scout Strider**
+* **Conflagration Devastator & Incendiary MG Devastator** -> **Brawler**
+* **Hulk Firebomber** -> **Hulk**
+* **Pyro Trooper** -> **Assault Raider**
+
+### 2. Enemy Director & Patrol Cadence (`src/creek_director.c`)
+Tunes `DifficultySettings` and `EnemyLimits` across difficulties 1–10 to match relentless launch-era patrol pressure:
+* **Roaming Patrol Intervals:** Reduced to `52.0s` on difficulties 7–10 (scaled `75.0s - 2.5s * level` on lower difficulties).
+* **Active Automaton Patrol Cap:** Raised to `48` on difficulties 7–10 (`24 + 2 * level` on difficulties 1–6).
+* **Gunship Traveller Intervals:** Set to `115.0s` on difficulties 7–10 (`150.0s` on difficulties 1–6).
+* **Spawn Gates:** Increases active patrol gate to `120` and roaming gate to `85`.
+
+### 3. Launch-Era Automaton Weapon Lethality (`src/creek_damage.c`)
+Adjusts `DamageInfo` rows to restore pre-nerf Automaton firepower and flinch impact (without altering player stratagem cooldowns, call-in times, or stratagem slots):
+* **Rocket Devastators & Gunship Rockets:** `175` standard damage, `175` durable damage, and `45` stagger force.
+* **Heavy Devastators & Small Automaton Projectiles:** `48` standard damage and `28` stagger force.
+* **Factory Strider Chin Cannons:** `220` standard damage.
+
+---
+
+## Installation & Build Instructions
+
+1. **Import the Mod:**
+   * Download the repository `.zip` (or compress the folder containing `hellforge-mod.json`, `CMakeLists.txt`, and `src/`).
+   * Open HellForge -> **03 MODS**, click **Add mods...**, and select the `.zip` archive.
+2. **Build the DLL:**
+   * Locate **Battle for Malevelon Creek (Feb-Apr 2024)** in your **GAMEPLAY** mods list, open its menu (`⋮`), and click **Build now**.
+3. **Activate the Historical Campaign (Optional):**
+   * Copy `campaign/war-script.json` into your root `HellForge/` folder.
+   * In HellForge -> **04 GALACTIC WAR -> Custom Planets**, set **Planet `196` (Malevelon Creek)** to **Automaton** control with modern subfactions disabled.
+4. **Verify:**
+   * After launching a session, check `HellForge/logs/mod-mrroarke370.malevelon-creek-2024.log` to confirm `Malevelon Creek 2024 tuning active.`
