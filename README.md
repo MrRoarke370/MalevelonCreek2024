@@ -7,7 +7,16 @@
 
 Recreate the magic and conditions of the infamous Malevelon Creek battles that raged from February to April 2024.
 
-The trees are speaking binary!
+> *"Remember the Creek!"*  
+> *"Malevelon Creek broke before the Helldivers did!"*  
+> *"Spill oil!"*  
+> *"For Super Earth! Hold the line!"*  
+> *"Space Vietnam — When the trees start speaking binary!"*  
+> *"I've spent too much damn time in Space Vietnam, I'm now afraid of bushes and toasters."*  
+> *"Creek Crawlers"*  
+> *"I didn't fight at Malevelon Creek... I survived it."*  
+> *"Joel, why don't ya just liberate it?"*  
+> *"Clankers!"*
 
 ---
 
@@ -42,6 +51,7 @@ Adjusts `DamageInfo` rows to restore pre-nerf Automaton firepower and flinch imp
 * **Rocket Devastators & Gunship Rockets:** `175` standard damage, `175` durable damage, and `45` stagger force.
 * **Heavy Devastators & Small Automaton Projectiles:** `48` standard damage and `28` stagger force.
 * **Factory Strider Chin Cannons:** `220` standard damage.
+
 
 ---
 
