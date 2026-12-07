@@ -3,7 +3,7 @@
 **Author:** MrRoarke370  
 **Version:** 1.0.0  
 **Mod ID:** `mrroarke370.malevelon-creek-2024`  
-**Target Platform:** HellForge for Helldivers 2 (SDK 20)
+**Built For:** HellForge 0.5.0-beta (`806685d`) / HELLDIVERS 2 build `25480438` (SDK 20)
 
 Recreate the magic and conditions of the infamous Malevelon Creek battles that raged from February to April 2024. The trees are speaking binary!
 
@@ -40,12 +40,6 @@ Adjusts `DamageInfo` rows to restore pre-nerf Automaton firepower and flinch imp
 * **Rocket Devastators & Gunship Rockets:** `175` standard damage, `175` durable damage, and `45` stagger force.
 * **Heavy Devastators & Small Automaton Projectiles:** `48` standard damage and `28` stagger force.
 * **Factory Strider Chin Cannons:** `220` standard damage.
-
----
-
-
----
-
 
 ---
 
