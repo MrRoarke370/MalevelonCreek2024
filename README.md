@@ -43,15 +43,15 @@ Adjusts `DamageInfo` rows to restore pre-nerf Automaton firepower and flinch imp
 
 ---
 
-## Installation & Build Instructions
+## Installation & Usage
 
-1. **Import the Mod:**
-   * Download the repository `.zip` (or compress the folder containing `hellforge-mod.json`, `CMakeLists.txt`, and `src/`).
-   * Open HellForge -> **03 MODS**, click **Add mods...**, and select the `.zip` archive.
-2. **Build the DLL:**
-   * Locate **Battle for Malevelon Creek (Feb-Apr 2024)** in your **GAMEPLAY** mods list, open its menu (`⋮`), and click **Build now**.
-3. **Activate the Historical Campaign (Optional):**
+1. **One-Click Import:**
+   * Download the mod `.zip` archive from the repository releases (or the repository `.zip`).
+   * Open HellForge -> **03 MODS**, click **Add mods...**, and select the `.zip` file.
+   * Enable **Battle for Malevelon Creek (Feb-Apr 2024)** in your **GAMEPLAY** list—HellForge automatically compiles the source with its built-in Zig toolchain on first launch.
+   * *(Note: Do not keep both an unpacked folder and a `.zip` copy of this mod in `HellForge/mods/` at the same time, or HellForge will skip both due to duplicate mod IDs.)*
+2. **Activate the Historical Campaign (Optional):**
    * Copy `campaign/war-script.json` into your root `HellForge/` folder.
    * In HellForge -> **04 GALACTIC WAR -> Custom Planets**, set **Planet `196` (Malevelon Creek)** to **Automaton** control with modern subfactions disabled.
-4. **Verify:**
+3. **Verify:**
    * After launching a session, check `HellForge/logs/mod-mrroarke370.malevelon-creek-2024.log` to confirm `Malevelon Creek 2024 tuning active.`
