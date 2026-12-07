@@ -1,0 +1,14 @@
+{
+  "majorOrder": {
+    "title": "LIBERATION OF MALEVELON CREEK",
+    "briefing": "Operation Swift Disassembly enters its critical phase. Liberate Malevelon Creek in the Severin Sector from Automaton occupation.",
+    "targetPlanets":,
+    "rewardMedals": 35
+  },
+  "dispatches": [
+    {
+      "title": "SEVERIN SECTOR ALERT",
+      "body": "Heavy Automaton resistance and frequent Ion Storms reported across Malevelon Creek. Expect severe stratagem disruption."
+    }
+  ]
+}
