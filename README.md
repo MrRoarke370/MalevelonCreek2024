@@ -12,7 +12,7 @@ Recreate the magic and conditions of the infamous Malevelon Creek battles that r
 ## Scenario & Campaign Setup
 
 * **Target Planet:** Malevelon Creek (Planet Index `196`, Severin Sector) under Automaton occupation.
-* **Historical Timeline:** Replicates the **February–April 2, 2024** campaign era (*Operation Swift Disassembly*), including the April 2 Automaton counterattack reinforcements (**Gunships** and **Factory Striders**).
+* **Historical Timeline:** Replicates the **February–April 2, 2024** campaign era (*Operation Swift Disassembly*), including the April 2 Automaton counterattack reinforcements (**Gunships** and **Factory Striders**) while excluding later subfactions and units.
 * **Custom Galactic War Script (`campaign/war-script.json`):** Adds the *Liberation of Malevelon Creek* Major Order (`35` Medal reward) and Severin Sector dispatches warning of heavy Automaton resistance and frequent Ion Storms.
 
 ---
@@ -48,10 +48,25 @@ Adjusts `DamageInfo` rows to restore pre-nerf Automaton firepower and flinch imp
 1. **One-Click Import:**
    * Download the mod `.zip` archive from the repository releases (or the repository `.zip`).
    * Open HellForge -> **03 MODS**, click **Add mods...**, and select the `.zip` file.
-   * Enable **Battle for Malevelon Creek (Feb-Apr 2024)** in your **GAMEPLAY** list—HellForge automatically compiles the source with its built-in Zig toolchain on first launch.
+   * Under **03 MODS -> GAMEPLAY** (the top section for synced gameplay mods, above **CLIENT ONLY**), toggle on **Battle for Malevelon Creek (Feb-Apr 2024)**—HellForge automatically compiles the source with its built-in Zig toolchain on first launch.
    * *(Note: Do not keep both an unpacked folder and a `.zip` copy of this mod in `HellForge/mods/` at the same time, or HellForge will skip both due to duplicate mod IDs.)*
 2. **Activate the Historical Campaign (Optional):**
    * Copy `campaign/war-script.json` into your root `HellForge/` folder.
    * In HellForge -> **04 GALACTIC WAR -> Custom Planets**, set **Planet `196` (Malevelon Creek)** to **Automaton** control with modern subfactions disabled.
-3. **Verify:**
+3. **Co-op Multiplayer:**
+   * Because `"gameplay": true` is enabled in `hellforge-mod.json`, friends joining your lobby must have the same mod enabled (or accept HellForge's in-game **GET IT** / mod-sync prompt).
+4. **Verify:**
    * After launching a session, check `HellForge/logs/mod-mrroarke370.malevelon-creek-2024.log` to confirm `Malevelon Creek 2024 tuning active.`
+
+---
+
+## Repository Structure
+
+* `hellforge-mod.json` — Mod manifest (`mrroarke370.malevelon-creek-2024`, SDK 20)
+* `CMakeLists.txt` — CMake build configuration
+* `src/creek_tuning.h` — Shared function declarations
+* `src/main.c` — Mod entry point and initialization hook
+* `src/creek_roster.c` — April 2, 2024 enemy unit swap rules
+* `src/creek_director.c` — Patrol cadence, Gunship intervals, and spawn gate overrides
+* `src/creek_damage.c` — Launch-era Automaton projectile and stagger tuning
+* `campaign/war-script.json` — Optional Galactic War Major Order and Severin Sector dispatches
