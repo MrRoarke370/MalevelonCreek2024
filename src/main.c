@@ -1,0 +1,22 @@
+#include "creek_tuning.h"
+
+static void OnEntitiesReady(HfMod* mod, HfEvent event, void* user)
+{
+    (void)event;
+    (void)user;
+    HF_API(mod)->set_status(mod, "Active: Malevelon Creek (Apr 2, 2024)");
+    HF_API(mod)->log(mod, "Malevelon Creek 2024 tuning active.");
+}
+
+HF_MOD_EXPORT int hellforge_mod_init(const HfApi* hf, HfMod* mod)
+{
+    if (hf->version < 17) return 1;
+    if (hf->size < sizeof(HfApi)) return 1;
+
+    if (creek_apply_roster_swaps(hf, mod) != 0) return 1;
+    if (creek_apply_difficulty_tuning(hf, mod) != 0) return 1;
+    if (creek_apply_damage_tuning(hf, mod) != 0) return 1;
+
+    hf->on(mod, HF_EVENT_ENTITIES_READY, OnEntitiesReady, NULL);
+    return 0;
+}
