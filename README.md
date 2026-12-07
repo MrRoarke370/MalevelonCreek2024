@@ -31,13 +31,12 @@ Recreate the magic and conditions of the infamous Malevelon Creek battles that r
 ## Mod Features & Functions
 
 ### 1. April 2, 2024 Automaton Enemy Roster (`src/creek_roster.c`)
-Removes post-April 2024 units and subfactions via `add_enemy_swap`, replacing them with authentic early-2024 counterparts while keeping Gunships and Factory Striders active:
+Removes post-April 2024 units via `add_enemy_swap`, replacing them with guaranteed baseline early-2024 counterparts while keeping Gunships and Factory Striders active:
 * **Barrager Tank** -> **Hulk**
-* **War Strider** -> **Hulk Obliterator**
+* **War Strider** -> **Hulk**
 * **Reinforced Scout Strider** -> **Scout Strider**
-* **Conflagration Devastator & Incendiary MG Devastator** -> **Brawler**
-* **Hulk Firebomber** -> **Hulk**
-* **Pyro Trooper** -> **Assault Raider**
+* **Conflagration Devastator** -> **Brawler**
+* **Pyro Trooper** -> **Commissar**
 
 ### 2. Enemy Director & Patrol Cadence (`src/creek_director.c`)
 Tunes `DifficultySettings` and `EnemyLimits` across difficulties 1–10 to match relentless launch-era patrol pressure:
@@ -52,19 +51,18 @@ Adjusts `DamageInfo` rows to restore pre-nerf Automaton firepower and flinch imp
 * **Heavy Devastators & Small Automaton Projectiles:** `48` standard damage and `28` stagger force.
 * **Factory Strider Chin Cannons:** `220` standard damage.
 
-
 ---
 
 ## Installation & Usage
 
 1. **One-Click Import:**
-   * Download the mod `.zip` archive from the repository releases (or the repository `.zip`).
-   * Open HellForge -> **03 MODS**, click **Add mods...**, and select the `.zip` file.
-   * Under **03 MODS -> GAMEPLAY** (the top section for synced gameplay mods, above **CLIENT ONLY**), toggle on **Battle for Malevelon Creek (Feb-Apr 2024)**—HellForge automatically compiles the source with its built-in Zig toolchain on first launch.
+   * Download `MalevelonCreek2024.zip` from the repository releases.
+   * Open HellForge -> **03 MODS**, click **Add mods...**, and select `MalevelonCreek2024.zip`.
+   * Under **03 MODS -> GAMEPLAY** (the top section for synced gameplay mods, above **CLIENT ONLY**), toggle on **Battle for Malevelon Creek (Feb-Apr 2024)**.
    * *(Note: Do not keep both an unpacked folder and a `.zip` copy of this mod in `HellForge/mods/` at the same time, or HellForge will skip both due to duplicate mod IDs.)*
 2. **Activate the Historical Campaign (Optional — Galactic War Map & Briefings Only):**
-   * *Note: This step only configures the Galactic War map and Super Destroyer UI. All April 2, 2024 enemy swaps (including removing War Striders, Barrager Tanks, and Incineration Corps units), patrol cadences, and weapon tuning from Step 1 still apply to Automaton missions even if you skip this.*
-   * **Extract `war-script.json`:** `Add mods...` does not copy campaign scripts automatically. Double-click the downloaded `.zip` file in File Explorer, open the `campaign/` folder inside it, and copy `war-script.json` into your root `HellForge/` directory (next to `HellForge.exe`). This displays the *Liberation of Malevelon Creek* Major Order (`35` Medal reward) and Severin Sector Alert dispatch on your ship's Galactic War terminal.
+   * *Note: This step only configures the Galactic War map and Super Destroyer UI. All April 2, 2024 enemy swaps (including removing War Striders and Barrager Tanks), patrol cadences, and weapon tuning from Step 1 still apply to Automaton missions even if you skip this.*
+   * **Extract `war-script.json`:** `Add mods...` does not copy campaign scripts automatically. Double-click `MalevelonCreek2024.zip` in File Explorer, open the `campaign/` folder inside it, and copy `war-script.json` into your root `HellForge/` directory (next to `HellForge.exe`). This displays the *Liberation of Malevelon Creek* Major Order (`35` Medal reward) and Severin Sector Alert dispatch on your ship's Galactic War terminal.
    * **Configure Malevelon Creek:** In HellForge -> **04 GALACTIC WAR -> Custom Planets**, set **Planet `196` (Malevelon Creek)** to **Automaton** control with modern subfaction map overrides disabled so Malevelon Creek is active and selectable on the war map.
 3. **Co-op Multiplayer:**
    * Because `"gameplay": true` is enabled in `hellforge-mod.json`, friends joining your lobby must have the same mod enabled (or accept HellForge's in-game **GET IT** / mod-sync prompt).
