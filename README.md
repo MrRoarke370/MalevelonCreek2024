@@ -5,7 +5,8 @@
 **Mod ID:** `mrroarke370.malevelon-creek-2024`  
 **Built For:** HellForge 0.5.0-beta (`806685d`) / HELLDIVERS 2 build `25480438` (SDK 20)
 
-Recreate the magic and conditions of the infamous Malevelon Creek battles that raged from February to April 2024. The trees are speaking binary!
+Recreate the magic and conditions of the infamous Malevelon Creek battles that raged from February to April 2024.
+The trees are speaking binary!
 
 ---
 
