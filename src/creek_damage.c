@@ -1,3 +1,4 @@
+/* MalevelonCreek2024 v2.1.0 - Launch-era Automaton weapon lethality */
 #include "creek_tuning.h"
 
 int creek_apply_damage_tuning(const HfApi* hf, HfMod* mod)
