@@ -9,5 +9,8 @@ int creek_apply_damage_tuning(const HfApi* hf, HfMod* mod);
 int creek_apply_weapon_era_stats(const HfApi* hf, HfMod* mod);
 int creek_install_mission_locks(const HfApi* hf, HfMod* mod);
 int creek_install_arsenal_locks(const HfApi* hf, HfMod* mod);
+void creek_write_difficulty(const HfApi* hf, HfMod* mod, int live);
+void creek_reapply_live_overrides(const HfApi* hf, HfMod* mod);
+void creek_filter_armory_table(void* list);
 
 #endif
