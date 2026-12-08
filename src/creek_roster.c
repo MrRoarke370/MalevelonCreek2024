@@ -7,8 +7,8 @@ typedef struct CreekSwapDef {
 } CreekSwapDef;
 
 static const CreekSwapDef kCreekSwaps[] = {
-    {"mrroarke370.malevelon-creek-2024:barrager_tank", HF_ENTITY_BARRAGER_TANK, HF_ENTITY_HULK},
-    {"mrroarke370.malevelon-creek-2024:war_strider", HF_ENTITY_WAR_STRIDER, HF_ENTITY_HULK},
+    {"mrroarke370.malevelon-creek-2024:barrager_tank", HF_ENTITY_BARRAGER_TANK, HF_ENTITY_SHREDDER_TANK},
+    {"mrroarke370.malevelon-creek-2024:war_strider", HF_ENTITY_WAR_STRIDER, HF_ENTITY_SHREDDER_TANK},
     {"mrroarke370.malevelon-creek-2024:reinforced_strider", HF_ENTITY_REINFORCED_SCOUT_STRIDER, HF_ENTITY_SCOUT_STRIDER},
     {"mrroarke370.malevelon-creek-2024:conflag_dev", HF_ENTITY_CONFLAGRATION_DEVASTATOR, HF_ENTITY_BRAWLER},
     {"mrroarke370.malevelon-creek-2024:pyro_trooper", HF_ENTITY_PYRO_TROOPER, HF_ENTITY_BRAWLER},
@@ -28,7 +28,7 @@ static int creek_preload_unit(const HfApi* hf, HfMod* mod, const char* name, uin
 
 int creek_apply_roster_swaps(const HfApi* hf, HfMod* mod)
 {
-    if (creek_preload_unit(hf, mod, "mrroarke370.malevelon-creek-2024:preload_hulk", HF_ENTITY_HULK) != 0) return 1;
+    if (creek_preload_unit(hf, mod, "mrroarke370.malevelon-creek-2024:preload_tank", HF_ENTITY_SHREDDER_TANK) != 0) return 1;
     if (creek_preload_unit(hf, mod, "mrroarke370.malevelon-creek-2024:preload_brawler", HF_ENTITY_BRAWLER) != 0) return 1;
     if (creek_preload_unit(hf, mod, "mrroarke370.malevelon-creek-2024:preload_strider", HF_ENTITY_SCOUT_STRIDER) != 0) return 1;
 
