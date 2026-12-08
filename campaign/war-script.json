@@ -2,7 +2,7 @@
   "majorOrder": {
     "title": "OPERATION SWIFT DISASSEMBLY: LIBERATION OF MALEVELON CREEK",
     "briefing": "Helldivers, the Automaton Collective has entrenched itself deep within the jungles of Malevelon Creek. Super Earth High Command orders the immediate liberation of Planet 196 in the Severin Sector. Spill oil and hold the line!",
-    "targetPlanets":,
+    "targetPlanets": [196],
     "rewardMedals": 35,
     "durationHours": 168
   },
