@@ -67,6 +67,7 @@ void creek_filter_armory_table(void* list)
 
 static void Detour_SetStratagemCardEnabled(void* list, uint32_t key, uint8_t enabled)
 {
+    if (key >= 1u && key <= 8u) { orig_SetStratagemCardEnabled(list, key, enabled); return; }
     if (key >= 9u && key <= 20u) enabled = 0;
     for (size_t i = 0; i < sizeof(kPostApr1Stratagems) / sizeof(kPostApr1Stratagems[0]); i++) {
         if (kPostApr1Stratagems[i] == key) { enabled = 0; break; }
