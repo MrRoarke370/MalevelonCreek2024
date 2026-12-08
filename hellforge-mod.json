@@ -2,9 +2,9 @@
   "format": 1,
   "id": "mrroarke370.malevelon-creek-2024",
   "name": "Battle for Malevelon Creek (Feb-Apr 2024)",
-  "version": "1.0.0",
+  "version": "1.5.0",
   "description": "April 2 2024 Malevelon Creek enemy roster, patrol cadence, and launch-era Automaton weapon tuning.",
-  "url": "https://github.com/MrRoarke370/MalevelonCreek2024",
+  "url": "https://github.com",
   "gameplay": true,
   "code": {
     "dll": "malevelon_creek_2024.dll",
