@@ -9,11 +9,9 @@ static uint32_t Detour_CollectOperations(
     uint32_t count = orig_CollectOperations(unused, rdx, r8, difficulty, s5, s6, unused2, rows);
     uint32_t kept = 0;
     for (uint32_t i = 0; i < count; i++) {
-        if (rows[i] < 18u) {
-            rows[kept++] = rows[i];
-        }
+        if (rows[i] < 10u) rows[kept++] = rows[i];
     }
-    return kept;
+    return (kept > 0u) ? kept : count;
 }
 
 int creek_install_mission_locks(const HfApi* hf, HfMod* mod)
