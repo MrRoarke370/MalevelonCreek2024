@@ -15,14 +15,10 @@ int creek_apply_damage_tuning(const HfApi* hf, HfMod* mod)
     HfValue laser_stg = HF_U32(28);
     uint32_t laser_id = HF_DAMAGE_SMALL_AUTOMATON_PROJECTILE_AND_7_OTHERS;
 
-    HfValue strider_std = HF_I32(220);
-    uint32_t strider_id = HF_DAMAGE_BIG_WALKER_TURRET_CANNON_AND_5_OTHERS;
-
     hf->set_field(mod, rocket_id, &kStdDmg, &rocket_std);
     hf->set_field(mod, rocket_id, &kDurDmg, &rocket_dur);
     hf->set_field(mod, rocket_id, &kStagger, &rocket_stg);
     hf->set_field(mod, laser_id, &kStdDmg, &laser_std);
     hf->set_field(mod, laser_id, &kStagger, &laser_stg);
-    hf->set_field(mod, strider_id, &kStdDmg, &strider_std);
     return 0;
 }
