@@ -1,6 +1,6 @@
 #include "creek_tuning.h"
 
-static HfFn_StratagemAvailable orig_StratagemAvailable = NULL;
+static HfFn_SetStratagemCardEnabled orig_SetStratagemCardEnabled = NULL;
 static HfFn_BuildArmoryList orig_BuildArmoryList = NULL;
 static HfFn_SetArmorKit orig_SetArmorKit = NULL;
 static HfFn_SetHelmetKit orig_SetHelmetKit = NULL;
@@ -39,10 +39,10 @@ static int creek_is_era_item(uint32_t id)
     return 0;
 }
 
-static uint8_t Detour_StratagemAvailable(void* account, uint32_t type)
+static void Detour_SetStratagemCardEnabled(void* list, uint32_t key, uint8_t enabled)
 {
-    if (!creek_is_era_stratagem(type)) return 0;
-    return orig_StratagemAvailable(account, type);
+    if (!creek_is_era_stratagem(key)) enabled = 0;
+    orig_SetStratagemCardEnabled(list, key, enabled);
 }
 
 static void Detour_BuildArmoryList(void* list)
@@ -74,11 +74,10 @@ static void Detour_SetCapeKit(void* c, uint32_t e, uint32_t kit) { orig_SetCapeK
 int creek_install_arsenal_locks(const HfApi* hf, HfMod* mod)
 {
     if (hf->size < offsetof(HfApi, hook_function) + sizeof(void*)) return 1;
-    if (HF_HOOK(mod, StratagemAvailable, Detour_StratagemAvailable, &orig_StratagemAvailable) != 0) return 1;
+    if (HF_HOOK(mod, SetStratagemCardEnabled, Detour_SetStratagemCardEnabled, &orig_SetStratagemCardEnabled) != 0) return 1;
     if (HF_HOOK(mod, BuildArmoryList, Detour_BuildArmoryList, &orig_BuildArmoryList) != 0) return 1;
     if (HF_HOOK(mod, SetArmorKit, Detour_SetArmorKit, &orig_SetArmorKit) != 0) return 1;
     if (HF_HOOK(mod, SetHelmetKit, Detour_SetHelmetKit, &orig_SetHelmetKit) != 0) return 1;
     if (HF_HOOK(mod, SetCapeKit, Detour_SetCapeKit, &orig_SetCapeKit) != 0) return 1;
     return 0;
 }
-
