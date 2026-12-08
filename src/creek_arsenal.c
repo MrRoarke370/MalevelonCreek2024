@@ -1,4 +1,4 @@
-/* MalevelonCreek2024 v2.2.0 - Feb 8 - Apr 1, 2024 stratagem, booster, weapon & armor locks */
+/* MalevelonCreek2024 v2.3.0 - Strict Feb 8 - Apr 1, 2024 stratagem, booster, weapon & armor allowlists */
 #include "creek_tuning.h"
 
 static HfFn_SetStratagemCardEnabled orig_SetStratagemCardEnabled = NULL;
@@ -7,23 +7,40 @@ static HfFn_SetArmorKit orig_SetArmorKit = NULL;
 static HfFn_SetHelmetKit orig_SetHelmetKit = NULL;
 static HfFn_SetCapeKit orig_SetCapeKit = NULL;
 
-static const uint32_t kPostApr1Stratagems[] = {
-    /* Post-Apr 1, 2024 StratagemType IDs (1..149) */
-    1u, 2u, 6u, 8u, 9u, 10u, 12u, 14u, 23u, 24u, 26u, 31u, 45u, 46u,
-    50u, 51u, 52u, 54u, 55u, 57u, 59u, 61u, 67u, 81u, 87u, 88u, 89u,
-    91u, 97u, 99u, 100u, 105u, 106u, 110u, 113u, 114u, 126u, 127u,
-    131u, 135u, 142u,
-    /* Matching 32-bit stable_id hashes from hellforge_content.h */
-    0x7756f32cu, 0x64dbeffcu, 0x8518b86bu, 0x1c4bb6bdu, 0x2d741bf8u,
-    0x4ceb772fu, 0x8577190eu, 0xdf6c920au, 0x393e6019u, 0x823d2463u,
-    0x9d28d826u, 0x3ecc4baeu, 0xfe02c2e3u, 0x26640a59u, 0x1b7853acu,
-    0xd4e8c390u, 0xbdbde856u, 0x77adef81u, 0x04610b4du, 0x4312d593u,
-    0x93d3c05cu, 0xf77d6b07u, 0x103db8dcu, 0x2e2e6fd8u, 0x8763e173u,
-    0x219bb243u, 0x4fb52679u, 0xb7f54989u, 0x351b2b3eu, 0xc40048d8u,
-    0xc682a504u, 0xea902c4bu, 0xad00e173u, 0xcdfbf3c2u, 0x14118731u,
-    0x8703e7b7u, 0xfa1e1428u, 0x1e86bfc1u, 0x092b178bu, 0xa9a97cd7u,
-    0x004f214cu
-};
+static int creek_is_era_stratagem_or_booster(uint32_t key)
+{
+    static const uint32_t kAllowed[] = {
+        /* Boosters 1..8 (Launch, Steeled Veterans, Cutting Edge) */
+        1u, 2u, 3u, 4u, 5u, 6u, 7u, 8u,
+        /* StratagemType IDs released on or before April 1, 2024 */
+        3u, 4u, 7u, 11u, 13u, 18u, 19u, 21u, 22u, 25u, 27u, 28u, 30u, 32u,
+        33u, 34u, 35u, 38u, 40u, 41u, 42u, 43u, 44u, 49u, 53u, 56u, 58u,
+        63u, 65u, 66u, 68u, 70u, 73u, 74u, 75u, 79u, 80u, 83u, 85u, 92u,
+        93u, 96u, 98u, 101u, 103u, 104u, 107u, 111u, 112u, 115u, 117u,
+        118u, 119u, 120u, 121u, 123u, 124u, 125u, 128u, 129u, 130u, 132u,
+        133u, 134u, 136u, 137u, 139u, 140u, 141u, 144u, 145u, 146u, 147u,
+        148u, 149u,
+        /* Matching 32-bit stable_id hashes for <= Apr 1, 2024 stratagems */
+        0xf583b70bu, 0x33ef371eu, 0xddde011au, 0x00dae676u, 0x49cfda04u,
+        0x26c50c61u, 0xc37dfb01u, 0x880384ffu, 0x342fd96bu, 0xb1ee312au,
+        0xa7619b75u, 0x1fc9ca61u, 0x33babe96u, 0x4c561b17u, 0x376cd317u,
+        0x6472975au, 0x84ebe436u, 0xbe55db09u, 0xedc80afcu, 0xe51a48f4u,
+        0xb7e90b5au, 0xe4b4f558u, 0x2ac7580fu, 0xb77a3f9du, 0xa39552a5u,
+        0xa83cf95du, 0xd9efc7d3u, 0x2528336du, 0x3b21ee6au, 0x28d77b55u,
+        0x1cf5bd48u, 0xdd588e38u, 0xe9de8d7fu, 0x8a41c607u, 0xc74c740du,
+        0x23b71612u, 0x1b4f8fa2u, 0x3376096eu, 0xc7e2797bu, 0x2aaea4fcu,
+        0x71b6d7dau, 0x35f2078fu, 0x8f349f3bu, 0x39d7e6a4u, 0x1e61988bu,
+        0x5563504du, 0x38be3206u, 0x5e52ffcau, 0x00c19c58u, 0x02bbff50u,
+        0xfcb5ffa9u, 0xf8f90965u, 0x87147bdbu, 0xc4bc2b6fu, 0x2ab17685u,
+        0x4d67103du, 0x9ec3f5aau, 0x799a07dbu, 0x68835223u, 0x32ef9ab3u,
+        0xa371c29du, 0x76031695u, 0x83970a39u, 0xae094363u, 0xbe58bfa5u,
+        0xb2e060bbu, 0xcb778090u, 0x06e60500u, 0x9c77755bu
+    };
+    for (size_t i = 0; i < sizeof(kAllowed) / sizeof(kAllowed[0]); i++) {
+        if (kAllowed[i] == key) return 1;
+    }
+    return 0;
+}
 
 static int creek_is_era_item(uint32_t id)
 {
@@ -67,11 +84,7 @@ void creek_filter_armory_table(void* list)
 
 static void Detour_SetStratagemCardEnabled(void* list, uint32_t key, uint8_t enabled)
 {
-    if (key >= 1u && key <= 8u) { orig_SetStratagemCardEnabled(list, key, enabled); return; }
-    if (key >= 9u && key <= 20u) enabled = 0;
-    for (size_t i = 0; i < sizeof(kPostApr1Stratagems) / sizeof(kPostApr1Stratagems[0]); i++) {
-        if (kPostApr1Stratagems[i] == key) { enabled = 0; break; }
-    }
+    if (!creek_is_era_stratagem_or_booster(key)) enabled = 0;
     orig_SetStratagemCardEnabled(list, key, enabled);
 }
 
