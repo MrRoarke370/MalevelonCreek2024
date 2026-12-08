@@ -4,8 +4,8 @@ static void OnEntitiesReady(HfMod* mod, HfEvent event, void* user)
 {
     (void)event;
     (void)user;
-    HF_API(mod)->set_status(mod, "Active: Malevelon Creek (Apr 2, 2024) v1.5.0");
-    HF_API(mod)->log(mod, "Malevelon Creek 2024 v1.5.0 tuning active.");
+    HF_API(mod)->set_status(mod, "Active: Malevelon Creek (Feb-Apr 1, 2024) v2.0.0");
+    HF_API(mod)->log(mod, "Malevelon Creek 2024 v2.0.0 (Patch 1.000.104) active.");
 }
 
 HF_MOD_EXPORT int hellforge_mod_init(const HfApi* hf, HfMod* mod)
@@ -16,6 +16,9 @@ HF_MOD_EXPORT int hellforge_mod_init(const HfApi* hf, HfMod* mod)
     if (creek_apply_roster_swaps(hf, mod) != 0) return 1;
     if (creek_apply_difficulty_tuning(hf, mod) != 0) return 1;
     if (creek_apply_damage_tuning(hf, mod) != 0) return 1;
+    if (creek_apply_weapon_era_stats(hf, mod) != 0) return 1;
+    if (creek_install_mission_locks(hf, mod) != 0) return 1;
+    if (creek_install_arsenal_locks(hf, mod) != 0) return 1;
 
     hf->on(mod, HF_EVENT_ENTITIES_READY, OnEntitiesReady, NULL);
     return 0;
