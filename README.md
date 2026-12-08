@@ -1,7 +1,7 @@
 # MalevelonCreek2024
 
 **Author:** MrRoarke370  
-**Version:** 2.3.0  
+**Version:** 2.4.0  
 **Mod ID:** `mrroarke370.malevelon-creek-2024`  
 **Built For:** HellForge 0.5.0-beta (`2436b97`) / HELLDIVERS 2 build `25480438` (SDK 20)
 
@@ -28,7 +28,7 @@ Recreate the authentic conditions of the infamous Battle for Malevelon Creek fro
 
 ---
 
-## Mod Features & Functions (v2.3.0)
+## Mod Features & Functions (v2.4.0)
 
 ### 1. Pre-April 2 Automaton Enemy Roster (`src/creek_roster.c`)
 Preloads baseline early-2024 Automaton units via a dedicated `HF_ENEMY_ALWAYS_LOADED` group and replaces post-April 1 units via `add_enemy_swap`:
@@ -69,9 +69,9 @@ Hooks `CollectOperationsForDifficulty` to restrict the Galactic War table strict
 
 ### 6. Era-Locked Arsenal, Warbonds, Boosters & Armor (`src/creek_arsenal.c`)
 Enforces a strict allowlist of items released on or before **April 1, 2024** (*Helldivers Mobilize!*, *Steeled Veterans*, *Cutting Edge*, *EXO-45 Patriot*, *MG-206 HMG*, and *LAS-99 Quasar Cannon*; excludes *Democratic Detonation* and all later vehicles, tanks, exosuits, and updates):
-* **Stratagems & Boosters (`SetStratagemCardEnabled`):** Allows only Feb 8 – Apr 1, 2024 stratagems (by ID and `stable_id` hash) and the **8** pre-April 1 boosters (*Vitality Enhancement*, *Stamina Enhancement*, *Muscle Enhancement*, *UAV Recon*, *Hellpod Space Optimization*, *Increased Reinforcement Budget*, *Flexible Reinforcement Budget*, and *Localization Confusion*), automatically greying out all post-April 1 vehicles, tanks, exosuits, stratagems, and boosters.
+* **Stratagems & Boosters (`StratagemSettings.hud_type` & `SetStratagemCardEnabled`):** Hides post-April 1 stratagems (`hud_type = 1`) without creating a `SPECIAL` tab, disables post-April 1 boosters (`9..20`), and enforces a strict 32-bit `stable_id` allowlist so only Feb 8 – Apr 1, 2024 stratagems and the **8** pre-April 1 boosters (*Vitality Enhancement*, *Stamina Enhancement*, *Muscle Enhancement*, *UAV Recon*, *Hellpod Space Optimization*, *Increased Reinforcement Budget*, *Flexible Reinforcement Budget*, and *Localization Confusion*) are selectable.
 * **Weapons & Throwables (`BuildArmoryList` & `hf_global_Armory`):** Filters both the armory builder and live `hf_global_Armory` table to Feb–Apr 1, 2024 primaries, secondaries, and grenades.
-* **Armor, Helmets & Capes (`SetArmorKit` / `SetHelmetKit` / `SetCapeKit`):** Blocks equipping post-April 1 armor sets.
+* **Armor, Helmets & Capes (`CustomizationManager.kits` & `SetArmorKit` / `SetHelmetKit` / `SetCapeKit`):** Filters the Armory customization kit list and blocks equipping post-April 1 armor, helmets, and capes.
 
 ---
 
@@ -87,8 +87,8 @@ This mod adheres strictly to HellForge's official community safety rules:
 ## Installation & Usage
 
 1. **One-Click Import:**
-   * Download `MalevelonCreek2024_2.3.0.zip` from the repository releases.
-   * Open HellForge -> **03 MODS**, click **Add mods...**, and select `MalevelonCreek2024_2.3.0.zip`.
+   * Download `MalevelonCreek2024_2.4.0.zip` from the repository releases.
+   * Open HellForge -> **03 MODS**, click **Add mods...**, and select `MalevelonCreek2024_2.4.0.zip`.
    * Under **03 MODS -> GAMEPLAY** (the top section for synced gameplay mods, above **CLIENT ONLY**), toggle on **Battle for Malevelon Creek (Feb-Apr 1, 2024)**.
    * *(Note: Do not keep both an unpacked folder and a `.zip` copy of this mod in `HellForge/mods/` at the same time, or HellForge will skip both due to duplicate mod IDs.)*
 2. **Reset F8 Editor Overrides & Restart (Required if You Use F8 Editor):**
@@ -97,18 +97,18 @@ This mod adheres strictly to HellForge's official community safety rules:
    * **Exit and restart the game** completely after resetting—restarting allows `MalevelonCreek2024` to re-apply its historical Patch `1.000.104` values cleanly over the reset defaults.
 3. **Activate the Historical Campaign (Optional — Galactic War Map & Briefings Only):**
    * *Note: This step only configures the Galactic War map and Super Destroyer UI. All April 1, 2024 enemy swaps, mission locks, arsenal locks, patrol cadences, and weapon tuning from Step 1 still apply to Automaton missions even if you skip this.*
-   * **Extract `war-script.json`:** `Add mods...` does not copy campaign scripts automatically. Double-click `MalevelonCreek2024_2.3.0.zip` in File Explorer, open the `campaign/` folder inside it, and copy `war-script.json` into your root `HellForge/` directory (next to `HellForge.exe`). This displays the *Liberation of Malevelon Creek* Major Order (`35` Medal reward) and Severin Sector Alert dispatch on your ship's Galactic War terminal.
+   * **Extract `war-script.json`:** `Add mods...` does not copy campaign scripts automatically. Double-click `MalevelonCreek2024_2.4.0.zip` in File Explorer, open the `campaign/` folder inside it, and copy `war-script.json` into your root `HellForge/` directory (next to `HellForge.exe`). This displays the *Liberation of Malevelon Creek* Major Order (`35` Medal reward) and Severin Sector Alert dispatch on your ship's Galactic War terminal.
    * **Configure Malevelon Creek & Disable Modern Subfactions/SEAF:** In HellForge -> **04 GALACTIC WAR**, uncheck **Subfactions** (so modern subfactions such as *The Jet Brigade* do not appear) and uncheck **SEAF** (so 2025+ SEAF troopers do not spawn), then under **Custom Planets** set **Planet `196` (Malevelon Creek)** to **Automaton** control so Malevelon Creek is active and selectable on the war map.
 4. **Co-op Multiplayer:**
    * Because `"gameplay": true` is enabled in `hellforge-mod.json`, friends joining your lobby must have the same mod enabled (or accept HellForge's in-game **GET IT** / mod-sync prompt).
 5. **Verify:**
-   * After launching a session, check `HellForge/logs/mod-mrroarke370.malevelon-creek-2024.log` to confirm `Malevelon Creek 2024 v2.3.0 (Patch 1.000.104) active.`
+   * After launching a session, check `HellForge/logs/mod-mrroarke370.malevelon-creek-2024.log` to confirm `Malevelon Creek 2024 v2.4.0 (Patch 1.000.104) active.`
 
 ---
 
 ## Repository Structure
 
-* `hellforge-mod.json` — Mod manifest (`mrroarke370.malevelon-creek-2024`, v2.3.0, SDK 20)
+* `hellforge-mod.json` — Mod manifest (`mrroarke370.malevelon-creek-2024`, v2.4.0, SDK 20)
 * `CMakeLists.txt` — CMake build configuration
 * `src/creek_tuning.h` — Shared function declarations
 * `src/main.c` — Mod entry point, initialization, and `HF_EVENT_ENTITIES_READY` live-override hook
