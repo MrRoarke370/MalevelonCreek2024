@@ -9,6 +9,7 @@ typedef struct CreekSwapDef {
 static const CreekSwapDef kCreekSwaps[] = {
     {"mrroarke370.malevelon-creek-2024:barrager_tank", HF_ENTITY_BARRAGER_TANK, HF_ENTITY_SHREDDER_TANK},
     {"mrroarke370.malevelon-creek-2024:war_strider", HF_ENTITY_WAR_STRIDER, HF_ENTITY_SHREDDER_TANK},
+    {"mrroarke370.malevelon-creek-2024:gunship", HF_ENTITY_GUNSHIP, HF_ENTITY_BRAWLER},
     {"mrroarke370.malevelon-creek-2024:reinforced_strider", HF_ENTITY_REINFORCED_SCOUT_STRIDER, HF_ENTITY_SCOUT_STRIDER},
     {"mrroarke370.malevelon-creek-2024:conflag_dev", HF_ENTITY_CONFLAGRATION_DEVASTATOR, HF_ENTITY_BRAWLER},
     {"mrroarke370.malevelon-creek-2024:pyro_trooper", HF_ENTITY_PYRO_TROOPER, HF_ENTITY_BRAWLER},
@@ -20,8 +21,8 @@ static int creek_preload_unit(const HfApi* hf, HfMod* mod, const char* name, uin
     preload.factions = HF_ENEMY_AUTOMATONS;
     preload.name = name;
     preload.unit = unit;
-    preload.like = unit;
-    preload.weight = 0.0001f;
+    preload.group = "mrroarke370/malevelon-creek-2024/preload";
+    for (int i = 0; i < HF_ENEMY_LEVELS; i++) preload.weights[i] = 1.0f;
     preload.flags = HF_ENEMY_ALWAYS_LOADED;
     return hf->add_enemy(mod, &preload);
 }
