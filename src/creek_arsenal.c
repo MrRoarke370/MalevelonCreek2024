@@ -10,20 +10,16 @@ static HfFn_SetCapeKit orig_SetCapeKit = NULL;
 static int creek_is_era_stratagem_hash(uint32_t key)
 {
     static const uint32_t kAllowedHashes[] = {
-        0xf583b70bu, 0x33ef371eu, 0xddde011au, 0x00dae676u, 0x49cfda04u,
-        0x26c50c61u, 0xc37dfb01u, 0x880384ffu, 0x342fd96bu, 0xb1ee312au,
-        0xa7619b75u, 0x1fc9ca61u, 0x33babe96u, 0x4c561b17u, 0x376cd317u,
-        0x6472975au, 0x84ebe436u, 0xbe55db09u, 0xedc80afcu, 0xe51a48f4u,
-        0xb7e90b5au, 0xe4b4f558u, 0x2ac7580fu, 0xb77a3f9du, 0xa39552a5u,
-        0xa83cf95du, 0xd9efc7d3u, 0x2528336du, 0x3b21ee6au, 0x28d77b55u,
-        0x1cf5bd48u, 0xdd588e38u, 0xe9de8d7fu, 0x8a41c607u, 0xc74c740du,
-        0x23b71612u, 0x1b4f8fa2u, 0x3376096eu, 0xc7e2797bu, 0x2aaea4fcu,
-        0x71b6d7dau, 0x35f2078fu, 0x8f349f3bu, 0x39d7e6a4u, 0x1e61988bu,
-        0x5563504du, 0x38be3206u, 0x5e52ffcau, 0x00c19c58u, 0x02bbff50u,
-        0xfcb5ffa9u, 0xf8f90965u, 0x87147bdbu, 0xc4bc2b6fu, 0x2ab17685u,
-        0x4d67103du, 0x9ec3f5aau, 0x799a07dbu, 0x68835223u, 0x32ef9ab3u,
-        0xa371c29du, 0x76031695u, 0x83970a39u, 0xae094363u, 0xbe58bfa5u,
-        0xb2e060bbu, 0xcb778090u, 0x06e60500u, 0x9c77755bu, 0x8365609bu
+        0xf583b70bu, 0x33ef371eu, 0xddde011au, 0x00dae676u, 0x49cfda04u, 0x26c50c61u, 0xc37dfb01u,
+        0x880384ffu, 0x342fd96bu, 0xb1ee312au, 0xa7619b75u, 0x1fc9ca61u, 0x33babe96u, 0x4c561b17u,
+        0x376cd317u, 0x6472975au, 0x84ebe436u, 0xbe55db09u, 0xedc80afcu, 0xe51a48f4u, 0xb7e90b5au,
+        0xe4b4f558u, 0x2ac7580fu, 0xb77a3f9du, 0xa39552a5u, 0xa83cf95du, 0xd9efc7d3u, 0x2528336du,
+        0x3b21ee6au, 0x28d77b55u, 0x1cf5bd48u, 0xdd588e38u, 0xe9de8d7fu, 0x8a41c607u, 0xc74c740du,
+        0x23b71612u, 0x1b4f8fa2u, 0x3376096eu, 0xc7e2797bu, 0x2aaea4fcu, 0x71b6d7dau, 0x35f2078fu,
+        0x8f349f3bu, 0x39d7e6a4u, 0x1e61988bu, 0x5563504du, 0x38be3206u, 0x5e52ffcau, 0x00c19c58u,
+        0x02bbff50u, 0xfcb5ffa9u, 0xf8f90965u, 0x87147bdbu, 0xc4bc2b6fu, 0x2ab17685u, 0x4d67103du,
+        0x9ec3f5aau, 0x799a07dbu, 0x68835223u, 0x32ef9ab3u, 0xa371c29du, 0x76031695u, 0x83970a39u,
+        0xae094363u, 0xbe58bfa5u, 0xb2e060bbu, 0xcb778090u, 0x06e60500u, 0x9c77755bu, 0x8365609bu
     };
     for (size_t i = 0; i < sizeof(kAllowedHashes) / sizeof(kAllowedHashes[0]); i++) {
         if (kAllowedHashes[i] == key) return 1;
@@ -84,11 +80,8 @@ void creek_filter_customization_kits(void* cust_mgr)
         uint8_t* row = kits + i * 0x30u;
         uint32_t id = *(uint32_t*)(row + 0x0);
         uint32_t type = *(uint32_t*)(row + 0x28);
-        uint32_t max_id = (type == 2u) ? 35u : 55u;
-        if (id <= max_id) {
-            if (w != i) {
-                for (uint32_t b = 0; b < 0x30u; b++) kits[w * 0x30u + b] = row[b];
-            }
+        if (id <= ((type == 2u) ? 35u : 55u)) {
+            if (w != i) for (uint32_t b = 0; b < 0x30u; b++) kits[w * 0x30u + b] = row[b];
             w++;
         }
     }
@@ -98,8 +91,7 @@ void creek_filter_customization_kits(void* cust_mgr)
 static void Detour_SetStratagemCardEnabled(void* list, uint32_t key, uint8_t enabled)
 {
     if (key >= 1u && key <= 8u) { orig_SetStratagemCardEnabled(list, key, enabled); return; }
-    if (key >= 9u && key <= 20u) enabled = 0;
-    else if (!creek_is_era_stratagem_hash(key)) enabled = 0;
+    if ((key >= 9u && key <= 20u) || !creek_is_era_stratagem_hash(key)) enabled = 0;
     orig_SetStratagemCardEnabled(list, key, enabled);
 }
 
@@ -112,12 +104,11 @@ int creek_install_arsenal_locks(const HfApi* hf, HfMod* mod)
 {
     static const HfField kHudType = HF_FIELD(StratagemSettings, hud_type);
     static const uint32_t kHideStratagems[] = {
-        1u, 2u, 6u, 8u, 9u, 10u, 12u, 14u, 16u, 23u, 24u, 26u, 31u, 39u,
-        45u, 46u, 50u, 51u, 52u, 54u, 55u, 57u, 59u, 61u, 67u, 81u, 87u,
-        88u, 89u, 91u, 97u, 99u, 100u, 105u, 106u, 110u, 113u, 114u, 126u,
-        127u, 131u, 135u, 142u
+        1u, 2u, 6u, 8u, 9u, 10u, 12u, 14u, 16u, 23u, 24u, 26u, 31u, 39u, 45u, 46u, 50u, 51u, 52u,
+        54u, 55u, 57u, 59u, 61u, 67u, 81u, 87u, 88u, 89u, 91u, 97u, 99u, 100u, 105u, 106u, 110u,
+        113u, 114u, 126u, 127u, 131u, 135u, 142u
     };
-    HfValue mission_hud = HF_U32(1u); /* Move post-Apr 1 stratagems out of player picker without creating SPECIAL tab */
+    HfValue mission_hud = HF_U32(1u);
     for (size_t i = 0; i < sizeof(kHideStratagems) / sizeof(kHideStratagems[0]); i++) {
         hf->set_field(mod, kHideStratagems[i], &kHudType, &mission_hud);
     }
