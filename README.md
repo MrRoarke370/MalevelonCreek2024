@@ -1,7 +1,7 @@
 # MalevelonCreek2024
 
 **Author:** MrRoarke370  
-**Version:** 1.0.0  
+**Version:** 1.5.0 (In-Progress)  
 **Mod ID:** `mrroarke370.malevelon-creek-2024`  
 **Built For:** HellForge 0.5.0-beta (`806685d`) / HELLDIVERS 2 build `25480438` (SDK 20)
 
@@ -31,19 +31,19 @@ Recreate the magic and conditions of the infamous Malevelon Creek battles that r
 ## Mod Features & Functions
 
 ### 1. April 2, 2024 Automaton Enemy Roster (`src/creek_roster.c`)
-Removes post-April 2024 units via `add_enemy_swap`, replacing them with guaranteed baseline early-2024 counterparts while keeping Gunships and Factory Striders active:
-* **Barrager Tank** -> **Hulk**
-* **War Strider** -> **Hulk**
+Preloads baseline April 2024 units (`HF_ENEMY_ALWAYS_LOADED`) and replaces post-April 2024 units via `add_enemy_swap`, while keeping Gunships and Factory Striders active:
+* **Barrager Tank** -> **Shredder Tank**
+* **War Strider** -> **Shredder Tank**
 * **Reinforced Scout Strider** -> **Scout Strider**
 * **Conflagration Devastator** -> **Brawler**
-* **Pyro Trooper** -> **Commissar**
+* **Pyro Trooper** -> **Brawler**
 
 ### 2. Enemy Director & Patrol Cadence (`src/creek_director.c`)
-Tunes `DifficultySettings` and `EnemyLimits` across difficulties 1–10 to match relentless launch-era patrol pressure:
+Tunes `DifficultySettings` across difficulties 1–10 to match relentless launch-era patrol pressure:
 * **Roaming Patrol Intervals:** Reduced to `52.0s` on difficulties 7–10 (scaled `75.0s - 2.5s * level` on lower difficulties).
 * **Active Automaton Patrol Cap:** Raised to `48` on difficulties 7–10 (`24 + 2 * level` on difficulties 1–6).
 * **Gunship Traveller Intervals:** Set to `115.0s` on difficulties 7–10 (`150.0s` on difficulties 1–6).
-* **Spawn Gates:** Increases active patrol gate to `120` and roaming gate to `85`.
+
 
 ### 3. Launch-Era Automaton Weapon Lethality (`src/creek_damage.c`)
 Adjusts `DamageInfo` rows to restore pre-nerf Automaton firepower and flinch impact (without altering player stratagem cooldowns, call-in times, or stratagem slots):
