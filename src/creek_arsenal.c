@@ -1,4 +1,4 @@
-/* MalevelonCreek2024 v2.3.0 - Strict Feb 8 - Apr 1, 2024 stratagem, booster, weapon & armor allowlists */
+/* MalevelonCreek2024 v2.4.0 - Strict Feb 8 - Apr 1, 2024 stratagem, booster, weapon & armor allowlists */
 #include "creek_tuning.h"
 
 static HfFn_SetStratagemCardEnabled orig_SetStratagemCardEnabled = NULL;
@@ -7,20 +7,9 @@ static HfFn_SetArmorKit orig_SetArmorKit = NULL;
 static HfFn_SetHelmetKit orig_SetHelmetKit = NULL;
 static HfFn_SetCapeKit orig_SetCapeKit = NULL;
 
-static int creek_is_era_stratagem_or_booster(uint32_t key)
+static int creek_is_era_stratagem_hash(uint32_t key)
 {
-    static const uint32_t kAllowed[] = {
-        /* Boosters 1..8 (Launch, Steeled Veterans, Cutting Edge) */
-        1u, 2u, 3u, 4u, 5u, 6u, 7u, 8u,
-        /* StratagemType IDs released on or before April 1, 2024 */
-        3u, 4u, 7u, 11u, 13u, 18u, 19u, 21u, 22u, 25u, 27u, 28u, 30u, 32u,
-        33u, 34u, 35u, 38u, 40u, 41u, 42u, 43u, 44u, 49u, 53u, 56u, 58u,
-        63u, 65u, 66u, 68u, 70u, 73u, 74u, 75u, 79u, 80u, 83u, 85u, 92u,
-        93u, 96u, 98u, 101u, 103u, 104u, 107u, 111u, 112u, 115u, 117u,
-        118u, 119u, 120u, 121u, 123u, 124u, 125u, 128u, 129u, 130u, 132u,
-        133u, 134u, 136u, 137u, 139u, 140u, 141u, 144u, 145u, 146u, 147u,
-        148u, 149u,
-        /* Matching 32-bit stable_id hashes for <= Apr 1, 2024 stratagems */
+    static const uint32_t kAllowedHashes[] = {
         0xf583b70bu, 0x33ef371eu, 0xddde011au, 0x00dae676u, 0x49cfda04u,
         0x26c50c61u, 0xc37dfb01u, 0x880384ffu, 0x342fd96bu, 0xb1ee312au,
         0xa7619b75u, 0x1fc9ca61u, 0x33babe96u, 0x4c561b17u, 0x376cd317u,
@@ -34,10 +23,10 @@ static int creek_is_era_stratagem_or_booster(uint32_t key)
         0xfcb5ffa9u, 0xf8f90965u, 0x87147bdbu, 0xc4bc2b6fu, 0x2ab17685u,
         0x4d67103du, 0x9ec3f5aau, 0x799a07dbu, 0x68835223u, 0x32ef9ab3u,
         0xa371c29du, 0x76031695u, 0x83970a39u, 0xae094363u, 0xbe58bfa5u,
-        0xb2e060bbu, 0xcb778090u, 0x06e60500u, 0x9c77755bu
+        0xb2e060bbu, 0xcb778090u, 0x06e60500u, 0x9c77755bu, 0x8365609bu
     };
-    for (size_t i = 0; i < sizeof(kAllowed) / sizeof(kAllowed[0]); i++) {
-        if (kAllowed[i] == key) return 1;
+    for (size_t i = 0; i < sizeof(kAllowedHashes) / sizeof(kAllowedHashes[0]); i++) {
+        if (kAllowedHashes[i] == key) return 1;
     }
     return 0;
 }
@@ -82,9 +71,35 @@ void creek_filter_armory_table(void* list)
     }
 }
 
+void creek_filter_customization_kits(void* cust_mgr)
+{
+    if (!cust_mgr) return;
+    uint8_t* mgr = (uint8_t*)cust_mgr;
+    uint8_t** kits_ptr = (uint8_t**)(mgr + 0x0);
+    uint32_t* kit_count = (uint32_t*)(mgr + 0x8);
+    if (!*kits_ptr || *kit_count == 0u || *kit_count > 4096u) return;
+    uint8_t* kits = *kits_ptr;
+    uint32_t w = 0;
+    for (uint32_t i = 0; i < *kit_count; i++) {
+        uint8_t* row = kits + i * 0x30u;
+        uint32_t id = *(uint32_t*)(row + 0x0);
+        uint32_t type = *(uint32_t*)(row + 0x28);
+        uint32_t max_id = (type == 2u) ? 35u : 55u;
+        if (id <= max_id) {
+            if (w != i) {
+                for (uint32_t b = 0; b < 0x30u; b++) kits[w * 0x30u + b] = row[b];
+            }
+            w++;
+        }
+    }
+    *kit_count = w;
+}
+
 static void Detour_SetStratagemCardEnabled(void* list, uint32_t key, uint8_t enabled)
 {
-    if (!creek_is_era_stratagem_or_booster(key)) enabled = 0;
+    if (key >= 1u && key <= 8u) { orig_SetStratagemCardEnabled(list, key, enabled); return; }
+    if (key >= 9u && key <= 20u) enabled = 0;
+    else if (!creek_is_era_stratagem_hash(key)) enabled = 0;
     orig_SetStratagemCardEnabled(list, key, enabled);
 }
 
@@ -95,6 +110,17 @@ static void Detour_SetCapeKit(void* c, uint32_t e, uint32_t kit) { orig_SetCapeK
 
 int creek_install_arsenal_locks(const HfApi* hf, HfMod* mod)
 {
+    static const HfField kHudType = HF_FIELD(StratagemSettings, hud_type);
+    static const uint32_t kHideStratagems[] = {
+        1u, 2u, 6u, 8u, 9u, 10u, 12u, 14u, 16u, 23u, 24u, 26u, 31u, 39u,
+        45u, 46u, 50u, 51u, 52u, 54u, 55u, 57u, 59u, 61u, 67u, 81u, 87u,
+        88u, 89u, 91u, 97u, 99u, 100u, 105u, 106u, 110u, 113u, 114u, 126u,
+        127u, 131u, 135u, 142u
+    };
+    HfValue mission_hud = HF_U32(1u); /* Move post-Apr 1 stratagems out of player picker without creating SPECIAL tab */
+    for (size_t i = 0; i < sizeof(kHideStratagems) / sizeof(kHideStratagems[0]); i++) {
+        hf->set_field(mod, kHideStratagems[i], &kHudType, &mission_hud);
+    }
     if (hf->size < offsetof(HfApi, hook_function) + sizeof(void*)) return 1;
     if (HF_HOOK(mod, SetStratagemCardEnabled, Detour_SetStratagemCardEnabled, &orig_SetStratagemCardEnabled) != 0) return 1;
     if (hf->hook_function(mod, "BuildArmoryList", (void*)Detour_BuildArmoryList, (void**)&orig_BuildArmoryList, -100) != 0) return 1;
