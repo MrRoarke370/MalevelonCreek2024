@@ -1,3 +1,4 @@
+/* MalevelonCreek2024 v2.1.0 - Feb 8 - Apr 1, 2024 stratagem, booster, weapon & armor locks */
 #include "creek_tuning.h"
 
 static HfFn_SetStratagemCardEnabled orig_SetStratagemCardEnabled = NULL;
