@@ -1,6 +1,6 @@
 #include "creek_tuning.h"
 
-int creek_apply_difficulty_tuning(const HfApi* hf, HfMod* mod)
+void creek_write_difficulty(const HfApi* hf, HfMod* mod, int live)
 {
     static const HfField kPatrolInt = HF_FIELD_AT(DifficultySettings, patrol_interval, 1);
     static const HfField kPatrolCap = HF_FIELD_AT(DifficultySettings, patrol_cap, 1);
@@ -14,9 +14,20 @@ int creek_apply_difficulty_tuning(const HfApi* hf, HfMod* mod)
         HfValue v_cap = HF_U32(bot_cap);
         HfValue v_tcap = HF_U32(0u);
 
-        hf->set_field(mod, lvl, &kPatrolInt, &v_patrol);
-        hf->set_field(mod, lvl, &kPatrolCap, &v_cap);
-        hf->set_field(mod, lvl, &kTravCap, &v_tcap);
+        if (live) {
+            hf->set_live(mod, lvl, &kPatrolInt, &v_patrol, 0);
+            hf->set_live(mod, lvl, &kPatrolCap, &v_cap, 0);
+            hf->set_live(mod, lvl, &kTravCap, &v_tcap, 0);
+        } else {
+            hf->set_field(mod, lvl, &kPatrolInt, &v_patrol);
+            hf->set_field(mod, lvl, &kPatrolCap, &v_cap);
+            hf->set_field(mod, lvl, &kTravCap, &v_tcap);
+        }
     }
+}
+
+int creek_apply_difficulty_tuning(const HfApi* hf, HfMod* mod)
+{
+    creek_write_difficulty(hf, mod, 0);
     return 0;
 }
