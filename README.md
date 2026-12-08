@@ -1,7 +1,7 @@
 # MalevelonCreek2024
 
 **Author:** MrRoarke370  
-**Version:** 2.5.0  
+**Version:** 2.6.0  
 **Mod ID:** `mrroarke370.malevelon-creek-2024`  
 **Built For:** HellForge 0.5.0-beta (`2436b97`) / HELLDIVERS 2 build `25480438` (SDK 20)
 
@@ -23,12 +23,23 @@ Recreate the authentic conditions of the infamous Battle for Malevelon Creek fro
 ## Scenario & Campaign Setup
 
 * **Target Planet:** Malevelon Creek (Planet Index `196`, Severin Sector) under Automaton occupation.
-* **Strict Historical Cutoff (Feb 8 – Apr 1, 2024 / Patch `1.000.104`):** Enforces exact launch-era through March 28, 2024 rules—no post-April 1 Warbonds, weapons, stratagems, boosters, armor kits, enemies, or post-April 1 mission types.
+* **Historical Target Era (Feb 8 – Apr 1, 2024 / Patch `1.000.104`):** Tunes Automaton enemy rosters, patrol pressure, Automaton projectile lethality, player weapon stats, boosters, and Armory weapons/grenades to match launch day through March 28, 2024.
 * **Custom Galactic War Script (`campaign/war-script.json`):** Adds the *Liberation of Malevelon Creek* Major Order (`35` Medal reward) and Severin Sector dispatches warning of heavy Automaton resistance and frequent Ion Storms.
 
 ---
 
-## Mod Features & Functions (v2.5.0)
+## Current HellForge SDK Limitations (v2.6.0)
+
+We have reached the current technical boundaries of **HellForge SDK 20**. As a result, the following post-April 1, 2024 elements remain visible and selectable in-game for missions (and are **not** artificially blocked mid-mission, to avoid player confusion):
+* **Post-April 1 Stratagems:** Vehicles (FRVs), Tanks, post-April 1 Exosuits, and newer stratagems remain selectable in the Hellpod Stratagem Picker because SDK 20 does not currently expose a hook to remove entries from the stratagem picker grid when HellForge's profile unlock is active.
+* **Post-April 1 Armor, Helmets & Capes:** Newer armor sets remain selectable in the Armory because SDK 20 does not yet map the Armory's armor/helmet/cape UI list builder.
+* **Post-April 1 Mission & Map Variants:** Newer Automaton mission types and city/colony map variants may still appear on the war table because SDK 20 does not yet expose individual mission-row filtering without affecting faction selection.
+
+**For the most authentic Creek experience, players are encouraged to self-select Feb 8 – Apr 1, 2024 stratagems, armor, and classic open-terrain operations.** If HellForge expands its SDK capabilities in these areas in the future, this mod will be updated to refine the early-2024 experience further.
+
+---
+
+## Mod Features & Functions (v2.6.0)
 
 ### 1. Pre-April 2 Automaton Enemy Roster (`src/creek_roster.c`)
 Preloads baseline early-2024 Automaton units via a dedicated `HF_ENEMY_ALWAYS_LOADED` group and replaces post-April 1 units via `add_enemy_swap`:
@@ -63,16 +74,13 @@ Reverts player weapons to their pre-April 2, 2024 stats (re-applied live via `se
 * **LAS-16 Sickle:** `55` standard damage (`5` durable).
 * **LAS-99 Quasar Cannon:** `5.0s` base cooldown (`10s` cycle time from its March 28, 2024 release).
 
-### 5. Classic Feb–Apr 1, 2024 Operations Only (`src/creek_missions.c`)
-Hooks `CollectOperationsForDifficulty` to restrict the Galactic War table strictly to launch-era open-terrain Automaton operations (`rows 0–3`, with automatic fallback to `rows 0` or `3` on high difficulties so post-April 1 operation rows never leak), suppressing post-April 1 mission types:
-* **Suppressed Post-April 1 Operations:** Colony/City operations, *Evacuate High-Value Assets*, *Eliminate Automaton Factory Strider*, *Destroy Command Bunkers*, *Commando Operations* (*Acquire Evidence*, *Extract Intel*, *Secure Black Box*), Industrial & Lava Biome missions (*Rapid Acquisition*, *Confiscate Assets*, *Seize Industrial Complex*, *Bio-Processors*), and *Cyberstan Megafactory* missions.
-
-### 6. Era-Locked Arsenal, Warbonds, Boosters & Armor (`src/creek_arsenal.c`)
-Enforces Feb 8 – Apr 1, 2024 equipment rules (*Helldivers Mobilize!*, *Steeled Veterans*, *Cutting Edge*, *EXO-45 Patriot*, *MG-206 HMG*, and *LAS-99 Quasar Cannon*; excludes *Democratic Detonation* and all later updates):
-* **Stratagems (`StratagemSettings.loadout_weight` & `SetStratagemCardEnabled`):** Sets `loadout_weight = 5` (exceeding the loadout's maximum capacity of `4`) and greys out post-April 1 stratagems so post-April 1 vehicles, tanks, exosuits, and stratagems cannot be slotted into a loadout.
+### 5. Era-Locked Boosters & Armory Weapons/Throwables (`src/creek_arsenal.c`)
+Restricts selectable boosters and Armory weapons/grenades to items released on or before **April 1, 2024** (*Helldivers Mobilize!*, *Steeled Veterans*, and *Cutting Edge*; excludes *Democratic Detonation* and later updates):
 * **Boosters (`SetStratagemCardEnabled`):** Disables post-April 1 boosters (`9..20`), leaving only the **8** pre-April 1 boosters (*Vitality Enhancement*, *Stamina Enhancement*, *Muscle Enhancement*, *UAV Recon*, *Hellpod Space Optimization*, *Increased Reinforcement Budget*, *Flexible Reinforcement Budget*, and *Localization Confusion*) selectable.
 * **Weapons & Throwables (`BuildArmoryList` & `hf_global_Armory`):** Filters both the armory builder and live `hf_global_Armory` table to Feb–Apr 1, 2024 primaries, secondaries, and grenades.
-* **Armor, Helmets & Capes (`SetArmorKit` / `SetHelmetKit` / `SetCapeKit`):** Clamps any post-April 1 armor, helmet, or cape selection back to launch-era **B-01 Tactical** kits when equipped.
+
+### 6. Native Automaton Planet Operations (`src/creek_missions.c`)
+Preserves the game's native Automaton mission generation on Malevelon Creek so all generated operations remain 100% Automaton forces.
 
 ---
 
@@ -88,8 +96,8 @@ This mod adheres strictly to HellForge's official community safety rules:
 ## Installation & Usage
 
 1. **One-Click Import:**
-   * Download `MalevelonCreek2024_2.5.0.zip` from the repository releases.
-   * Open HellForge -> **03 MODS**, click **Add mods...**, and select `MalevelonCreek2024_2.5.0.zip`.
+   * Download `MalevelonCreek2024_2.6.0.zip` from the repository releases.
+   * Open HellForge -> **03 MODS**, click **Add mods...**, and select `MalevelonCreek2024_2.6.0.zip`.
    * Under **03 MODS -> GAMEPLAY** (the top section for synced gameplay mods, above **CLIENT ONLY**), toggle on **Battle for Malevelon Creek (Feb-Apr 1, 2024)**.
    * *(Note: Do not keep both an unpacked folder and a `.zip` copy of this mod in `HellForge/mods/` at the same time, or HellForge will skip both due to duplicate mod IDs.)*
 2. **Reset F8 Editor Overrides & Restart (Required if You Use F8 Editor):**
@@ -97,19 +105,19 @@ This mod adheres strictly to HellForge's official community safety rules:
    * Launch the game, stand on your Super Destroyer's bridge, press **`F8`** to open the F8 Editor, and click **Reset All** to restore all game values to default and clear saved F8 overrides.
    * **Exit and restart the game** completely after resetting—restarting allows `MalevelonCreek2024` to re-apply its historical Patch `1.000.104` values cleanly over the reset defaults.
 3. **Activate the Historical Campaign (Optional — Galactic War Map & Briefings Only):**
-   * *Note: This step only configures the Galactic War map and Super Destroyer UI. All April 1, 2024 enemy swaps, mission locks, arsenal locks, patrol cadences, and weapon tuning from Step 1 still apply to Automaton missions even if you skip this.*
-   * **Extract `war-script.json`:** `Add mods...` does not copy campaign scripts automatically. Double-click `MalevelonCreek2024_2.5.0.zip` in File Explorer, open the `campaign/` folder inside it, and copy `war-script.json` into your root `HellForge/` directory (next to `HellForge.exe`). This displays the *Liberation of Malevelon Creek* Major Order (`35` Medal reward) and Severin Sector Alert dispatch on your ship's Galactic War terminal.
+   * *Note: This step only configures the Galactic War map and Super Destroyer UI. All April 1, 2024 enemy swaps, booster/weapon locks, patrol cadences, and weapon tuning from Step 1 still apply to Automaton missions even if you skip this.*
+   * **Extract `war-script.json`:** `Add mods...` does not copy campaign scripts automatically. Double-click `MalevelonCreek2024_2.6.0.zip` in File Explorer, open the `campaign/` folder inside it, and copy `war-script.json` into your root `HellForge/` directory (next to `HellForge.exe`). This displays the *Liberation of Malevelon Creek* Major Order (`35` Medal reward) and Severin Sector Alert dispatch on your ship's Galactic War terminal.
    * **Configure Malevelon Creek & Disable Modern Subfactions/SEAF:** In HellForge -> **04 GALACTIC WAR**, uncheck **Subfactions** (so modern subfactions such as *The Jet Brigade* do not appear) and uncheck **SEAF** (so 2025+ SEAF troopers do not spawn), then under **Custom Planets** set **Planet `196` (Malevelon Creek)** to **Automaton** control so Malevelon Creek is active and selectable on the war map.
 4. **Co-op Multiplayer:**
    * Because `"gameplay": true` is enabled in `hellforge-mod.json`, friends joining your lobby must have the same mod enabled (or accept HellForge's in-game **GET IT** / mod-sync prompt).
 5. **Verify:**
-   * After launching a session, check `HellForge/logs/mod-mrroarke370.malevelon-creek-2024.log` to confirm `Malevelon Creek 2024 v2.5.0 (Patch 1.000.104) active.`
+   * After launching a session, check `HellForge/logs/mod-mrroarke370.malevelon-creek-2024.log` to confirm `Malevelon Creek 2024 v2.6.0 (Patch 1.000.104) active.`
 
 ---
 
 ## Repository Structure
 
-* `hellforge-mod.json` — Mod manifest (`mrroarke370.malevelon-creek-2024`, v2.5.0, SDK 20)
+* `hellforge-mod.json` — Mod manifest (`mrroarke370.malevelon-creek-2024`, v2.6.0, SDK 20)
 * `CMakeLists.txt` — CMake build configuration
 * `src/creek_tuning.h` — Shared function declarations
 * `src/main.c` — Mod entry point, initialization, and `HF_EVENT_ENTITIES_READY` live-override hook
@@ -117,6 +125,6 @@ This mod adheres strictly to HellForge's official community safety rules:
 * `src/creek_director.c` — Launch-era patrol cadence and traveller cap overrides
 * `src/creek_damage.c` — Launch-era Automaton projectile and stagger tuning
 * `src/creek_weapons.c` — Patch `1.000.104` (pre-April 2) player weapon damage & cooldown stats
-* `src/creek_missions.c` — Post-April 1 operation blocker (`CollectOperationsForDifficulty`)
-* `src/creek_arsenal.c` — Feb 8 – Apr 1, 2024 stratagem, booster, weapon, and armor allowlists
+* `src/creek_missions.c` — Native Automaton planet mission preservation
+* `src/creek_arsenal.c` — Feb 8 – Apr 1, 2024 booster and Armory weapon/throwable filters
 * `campaign/war-script.json` — Optional Galactic War Major Order and Severin Sector dispatches
