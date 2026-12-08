@@ -1,3 +1,4 @@
+/* MalevelonCreek2024 v2.1.0 - Post-April 1 operation table filter */
 #include "creek_tuning.h"
 
 static HfFn_CollectOperationsForDifficulty orig_CollectOperations = NULL;
