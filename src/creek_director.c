@@ -1,3 +1,4 @@
+/* MalevelonCreek2024 v2.1.0 - Launch-era patrol cadence and traveller cap */
 #include "creek_tuning.h"
 
 void creek_write_difficulty(const HfApi* hf, HfMod* mod, int live)
