@@ -1,4 +1,4 @@
-/* MalevelonCreek2024 v2.1.0 - Post-April 1 operation table filter */
+/* MalevelonCreek2024 v2.5.0 - Post-April 1 operation table filter */
 #include "creek_tuning.h"
 
 static HfFn_CollectOperationsForDifficulty orig_CollectOperations = NULL;
@@ -10,9 +10,13 @@ static uint32_t Detour_CollectOperations(
     uint32_t count = orig_CollectOperations(unused, rdx, r8, difficulty, s5, s6, unused2, rows);
     uint32_t kept = 0;
     for (uint32_t i = 0; i < count; i++) {
-        if (rows[i] <= 4u) rows[kept++] = rows[i];
+        if (rows[i] <= 3u) rows[kept++] = rows[i];
     }
-    return (kept > 0u) ? kept : count;
+    if (kept == 0u && count > 0u) {
+        rows[0] = (difficulty >= 5u) ? 3u : 0u;
+        kept = 1u;
+    }
+    return kept;
 }
 
 int creek_install_mission_locks(const HfApi* hf, HfMod* mod)
