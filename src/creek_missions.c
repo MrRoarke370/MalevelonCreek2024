@@ -1,16 +1,23 @@
 #include "creek_tuning.h"
 
-static HfFn_GenerateRegionMissions orig_GenerateRegionMissions = NULL;
+static HfFn_CollectOperationsForDifficulty orig_CollectOperations = NULL;
 
-static void Detour_GenerateRegionMissions(void* rcx, void* rdx, void* r8)
+static uint32_t Detour_CollectOperations(
+    uint64_t unused, uint32_t rdx, uint32_t r8, uint32_t difficulty,
+    uint32_t s5, uint32_t s6, uint64_t unused2, uint32_t* rows)
 {
-    (void)rcx;
-    (void)rdx;
-    (void)r8;
+    uint32_t count = orig_CollectOperations(unused, rdx, r8, difficulty, s5, s6, unused2, rows);
+    uint32_t kept = 0;
+    for (uint32_t i = 0; i < count; i++) {
+        if (rows[i] < 18u) {
+            rows[kept++] = rows[i];
+        }
+    }
+    return kept;
 }
 
 int creek_install_mission_locks(const HfApi* hf, HfMod* mod)
 {
     if (hf->size < offsetof(HfApi, hook_function) + sizeof(void*)) return 1;
-    return HF_HOOK(mod, GenerateRegionMissions, Detour_GenerateRegionMissions, &orig_GenerateRegionMissions);
+    return HF_HOOK(mod, CollectOperationsForDifficulty, Detour_CollectOperations, &orig_CollectOperations);
 }
