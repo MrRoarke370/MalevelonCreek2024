@@ -1,16 +1,29 @@
-#ifndef CREEK_TUNING_H
-#define CREEK_TUNING_H
+#include "creek_tuning.h"
 
-#include "hellforge_mod.h"
+static void OnEntitiesReady(HfMod* mod, HfEvent event, void* user)
+{
+    (void)event;
+    (void)user;
+    const HfApi* hf = HF_API(mod);
+    creek_write_difficulty(hf, mod, 1);
+    creek_reapply_live_overrides(hf, mod);
+    creek_filter_armory_table(hf_global_Armory(mod));
+    hf->set_status(mod, "Active: Malevelon Creek (Feb-Apr 1, 2024) v2.1.0");
+    hf->log(mod, "Malevelon Creek 2024 v2.1.0 (Patch 1.000.104) active.");
+}
 
-int creek_apply_roster_swaps(const HfApi* hf, HfMod* mod);
-int creek_apply_difficulty_tuning(const HfApi* hf, HfMod* mod);
-int creek_apply_damage_tuning(const HfApi* hf, HfMod* mod);
-int creek_apply_weapon_era_stats(const HfApi* hf, HfMod* mod);
-int creek_install_mission_locks(const HfApi* hf, HfMod* mod);
-int creek_install_arsenal_locks(const HfApi* hf, HfMod* mod);
-void creek_write_difficulty(const HfApi* hf, HfMod* mod, int live);
-void creek_reapply_live_overrides(const HfApi* hf, HfMod* mod);
-void creek_filter_armory_table(void* list);
+HF_MOD_EXPORT int hellforge_mod_init(const HfApi* hf, HfMod* mod)
+{
+    if (hf->version < 17) return 1;
+    if (hf->size < sizeof(HfApi)) return 1;
 
-#endif
+    if (creek_apply_roster_swaps(hf, mod) != 0) return 1;
+    if (creek_apply_difficulty_tuning(hf, mod) != 0) return 1;
+    if (creek_apply_damage_tuning(hf, mod) != 0) return 1;
+    if (creek_apply_weapon_era_stats(hf, mod) != 0) return 1;
+    if (creek_install_mission_locks(hf, mod) != 0) return 1;
+    if (creek_install_arsenal_locks(hf, mod) != 0) return 1;
+
+    hf->on(mod, HF_EVENT_ENTITIES_READY, OnEntitiesReady, NULL);
+    return 0;
+}
