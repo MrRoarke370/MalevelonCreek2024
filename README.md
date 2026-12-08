@@ -1,8 +1,7 @@
 # MalevelonCreek2024
 
 **Author:** MrRoarke370  
-**Version:** 1.5.0
-
+**Version:** 1.5.0  
 **Mod ID:** `mrroarke370.malevelon-creek-2024`  
 **Built For:** HellForge 0.5.0-beta (`806685d`) / HELLDIVERS 2 build `25480438` (SDK 20)
 
@@ -44,6 +43,7 @@ Tunes `DifficultySettings` across difficulties 1–10 to match relentless launch
 * **Roaming Patrol Intervals:** Reduced to `52.0s` on difficulties 7–10 (scaled `75.0s - 2.5s * level` on lower difficulties).
 * **Active Automaton Patrol Cap:** Raised to `48` on difficulties 7–10 (`24 + 2 * level` on difficulties 1–6).
 * **Gunship Traveller Intervals:** Set to `115.0s` on difficulties 7–10 (`150.0s` on difficulties 1–6).
+
 
 
 ### 3. Launch-Era Automaton Weapon Lethality (`src/creek_damage.c`)
