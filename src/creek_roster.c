@@ -1,3 +1,4 @@
+/* MalevelonCreek2024 v2.1.0 - Pre-April 2 Automaton enemy roster swaps */
 #include "creek_tuning.h"
 
 typedef struct CreekSwapDef {
