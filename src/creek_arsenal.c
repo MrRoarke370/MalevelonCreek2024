@@ -1,4 +1,4 @@
-/* MalevelonCreek2024 v2.4.0 - Strict Feb 8 - Apr 1, 2024 stratagem, booster, weapon & armor allowlists */
+/* MalevelonCreek2024 v2.4.1 - Feb 8 - Apr 1, 2024 stratagem, booster, weapon & armor allowlists */
 #include "creek_tuning.h"
 
 static HfFn_SetStratagemCardEnabled orig_SetStratagemCardEnabled = NULL;
@@ -67,27 +67,6 @@ void creek_filter_armory_table(void* list)
     }
 }
 
-void creek_filter_customization_kits(void* cust_mgr)
-{
-    if (!cust_mgr) return;
-    uint8_t* mgr = (uint8_t*)cust_mgr;
-    uint8_t** kits_ptr = (uint8_t**)(mgr + 0x0);
-    uint32_t* kit_count = (uint32_t*)(mgr + 0x8);
-    if (!*kits_ptr || *kit_count == 0u || *kit_count > 4096u) return;
-    uint8_t* kits = *kits_ptr;
-    uint32_t w = 0;
-    for (uint32_t i = 0; i < *kit_count; i++) {
-        uint8_t* row = kits + i * 0x30u;
-        uint32_t id = *(uint32_t*)(row + 0x0);
-        uint32_t type = *(uint32_t*)(row + 0x28);
-        if (id <= ((type == 2u) ? 35u : 55u)) {
-            if (w != i) for (uint32_t b = 0; b < 0x30u; b++) kits[w * 0x30u + b] = row[b];
-            w++;
-        }
-    }
-    *kit_count = w;
-}
-
 static void Detour_SetStratagemCardEnabled(void* list, uint32_t key, uint8_t enabled)
 {
     if (key >= 1u && key <= 8u) { orig_SetStratagemCardEnabled(list, key, enabled); return; }
@@ -102,16 +81,6 @@ static void Detour_SetCapeKit(void* c, uint32_t e, uint32_t kit) { orig_SetCapeK
 
 int creek_install_arsenal_locks(const HfApi* hf, HfMod* mod)
 {
-    static const HfField kHudType = HF_FIELD(StratagemSettings, hud_type);
-    static const uint32_t kHideStratagems[] = {
-        1u, 2u, 6u, 8u, 9u, 10u, 12u, 14u, 16u, 23u, 24u, 26u, 31u, 39u, 45u, 46u, 50u, 51u, 52u,
-        54u, 55u, 57u, 59u, 61u, 67u, 81u, 87u, 88u, 89u, 91u, 97u, 99u, 100u, 105u, 106u, 110u,
-        113u, 114u, 126u, 127u, 131u, 135u, 142u
-    };
-    HfValue mission_hud = HF_U32(1u);
-    for (size_t i = 0; i < sizeof(kHideStratagems) / sizeof(kHideStratagems[0]); i++) {
-        hf->set_field(mod, kHideStratagems[i], &kHudType, &mission_hud);
-    }
     if (hf->size < offsetof(HfApi, hook_function) + sizeof(void*)) return 1;
     if (HF_HOOK(mod, SetStratagemCardEnabled, Detour_SetStratagemCardEnabled, &orig_SetStratagemCardEnabled) != 0) return 1;
     if (hf->hook_function(mod, "BuildArmoryList", (void*)Detour_BuildArmoryList, (void**)&orig_BuildArmoryList, -100) != 0) return 1;
