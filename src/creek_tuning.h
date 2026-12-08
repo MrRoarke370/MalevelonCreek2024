@@ -1,10 +1,10 @@
-/* MalevelonCreek2024 v2.2.0 - Shared tuning declarations */
+/* MalevelonCreek2024 v2.3.0 - Shared tuning declarations */
 #ifndef CREEK_TUNING_H
 #define CREEK_TUNING_H
 
 #include "hellforge_mod.h"
 
-#define CREEK_MOD_VERSION "2.2.0"
+#define CREEK_MOD_VERSION "2.3.0"
 
 int creek_apply_roster_swaps(const HfApi* hf, HfMod* mod);
 int creek_apply_difficulty_tuning(const HfApi* hf, HfMod* mod);
