@@ -2,8 +2,8 @@
   "format": 1,
   "id": "mrroarke370.malevelon-creek-2024",
   "name": "Battle for Malevelon Creek (Feb-Apr 1, 2024)",
-  "version": "2.5.0",
-  "description": "Authentic Feb 8 - Apr 1, 2024 Malevelon Creek (Patch 1.000.104): era-locked operations, stratagem slot locks, 8 launch-era boosters, weapons, enemies, and Patch 1.000.104 stats.",
+  "version": "2.6.0",
+  "description": "Authentic Feb 8 - Apr 1, 2024 Malevelon Creek (Patch 1.000.104): pre-April 2 Automaton enemy swaps, launch-era patrol cadence, Patch 1.000.104 weapon stats, 8 era boosters, and era weapon/grenade Armory filters.",
   "url": "https://github.com",
   "gameplay": true,
   "code": {
