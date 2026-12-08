@@ -1,4 +1,4 @@
-/* MalevelonCreek2024 v2.4.1 - Feb 8 - Apr 1, 2024 stratagem, booster, weapon & armor allowlists */
+/* MalevelonCreek2024 v2.5.0 - Feb 8 - Apr 1, 2024 stratagem, booster, weapon & armor locks */
 #include "creek_tuning.h"
 
 static HfFn_SetStratagemCardEnabled orig_SetStratagemCardEnabled = NULL;
@@ -57,9 +57,7 @@ void creek_filter_armory_table(void* list)
         for (uint32_t i = 0; i < counts[t]; i++) {
             uint8_t* entry = base + (starts[t] + i) * 32u;
             if (creek_is_era_item(*(uint32_t*)entry)) {
-                if (w != starts[t] + i) {
-                    for (uint32_t b = 0; b < 32u; b++) base[w * 32u + b] = entry[b];
-                }
+                if (w != starts[t] + i) for (uint32_t b = 0; b < 32u; b++) base[w * 32u + b] = entry[b];
                 w++;
             }
         }
@@ -81,6 +79,16 @@ static void Detour_SetCapeKit(void* c, uint32_t e, uint32_t kit) { orig_SetCapeK
 
 int creek_install_arsenal_locks(const HfApi* hf, HfMod* mod)
 {
+    static const HfField kWeight = HF_FIELD(StratagemSettings, loadout_weight);
+    static const uint32_t kBlockedStratagems[] = {
+        1u, 2u, 6u, 8u, 9u, 10u, 12u, 14u, 16u, 23u, 24u, 26u, 31u, 39u, 45u, 46u, 50u, 51u, 52u,
+        54u, 55u, 57u, 59u, 61u, 67u, 81u, 87u, 88u, 89u, 91u, 97u, 99u, 100u, 105u, 106u, 110u,
+        113u, 114u, 126u, 127u, 131u, 135u, 142u
+    };
+    HfValue overweight = HF_U32(5u); /* Exceeds max loadout weight (4) so post-Apr 1 stratagems cannot be slotted */
+    for (size_t i = 0; i < sizeof(kBlockedStratagems) / sizeof(kBlockedStratagems[0]); i++) {
+        hf->set_field(mod, kBlockedStratagems[i], &kWeight, &overweight);
+    }
     if (hf->size < offsetof(HfApi, hook_function) + sizeof(void*)) return 1;
     if (HF_HOOK(mod, SetStratagemCardEnabled, Detour_SetStratagemCardEnabled, &orig_SetStratagemCardEnabled) != 0) return 1;
     if (hf->hook_function(mod, "BuildArmoryList", (void*)Detour_BuildArmoryList, (void**)&orig_BuildArmoryList, -100) != 0) return 1;
