@@ -1,0 +1,56 @@
+name: Build & Package MalevelonCreek2024
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout MalevelonCreek2024
+        uses: actions/checkout@v4
+
+      - name: Checkout private HellForge SDK headers
+        uses: actions/checkout@v4
+        with:
+          repository: MrRoarke370/hellforge-sdk-headers
+          token: ${{ secrets.SDK_REPO_TOKEN }}
+          path: sdk-include
+
+      - name: Install Zig compiler (matches HellForge toolchain)
+        uses: goto-bus-stop/setup-zig@v2
+        with:
+          version: 0.13.0
+
+      - name: Validate JSON & read version from hellforge-mod.json
+        id: meta
+        run: |
+          python3 -m json.tool hellforge-mod.json > /dev/null
+          python3 -m json.tool campaign/war-script.json > /dev/null
+          VERSION=$(python3 -c "import json; print(json.load(open('hellforge-mod.json'))['version'])")
+          echo "version=$VERSION" >> $GITHUB_OUTPUT
+
+      - name: Compile malevelon_creek_2024.dll (Windows x64)
+        run: |
+          zig cc -target x86_64-windows-gnu -shared -O2 \
+            -Wall -Wextra -Werror \
+            -Isrc -Isdk-include \
+            src/*.c \
+            -o malevelon_creek_2024.dll
+
+      - name: Package MalevelonCreek2024_${{ steps.meta.outputs.version }}.zip
+        run: |
+          ZIP_NAME="MalevelonCreek2024_${{ steps.meta.outputs.version }}.zip"
+          mkdir -p dist/MalevelonCreek2024
+          cp hellforge-mod.json malevelon_creek_2024.dll README.md LICENSE dist/MalevelonCreek2024/
+          cp -r campaign dist/MalevelonCreek2024/
+          cd dist && zip -r "../$ZIP_NAME" MalevelonCreek2024
+
+      - name: Upload MalevelonCreek2024_${{ steps.meta.outputs.version }}.zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: MalevelonCreek2024_${{ steps.meta.outputs.version }}
+          path: MalevelonCreek2024_${{ steps.meta.outputs.version }}.zip
