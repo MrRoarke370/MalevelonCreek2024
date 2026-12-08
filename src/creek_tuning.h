@@ -6,5 +6,8 @@
 int creek_apply_roster_swaps(const HfApi* hf, HfMod* mod);
 int creek_apply_difficulty_tuning(const HfApi* hf, HfMod* mod);
 int creek_apply_damage_tuning(const HfApi* hf, HfMod* mod);
+int creek_apply_weapon_era_stats(const HfApi* hf, HfMod* mod);
+int creek_install_mission_locks(const HfApi* hf, HfMod* mod);
+int creek_install_arsenal_locks(const HfApi* hf, HfMod* mod);
 
 #endif
