@@ -1,3 +1,4 @@
+/* MalevelonCreek2024 v2.1.0 - Entry point and live entity hooks */
 #include "creek_tuning.h"
 
 static void OnEntitiesReady(HfMod* mod, HfEvent event, void* user)
@@ -8,8 +9,8 @@ static void OnEntitiesReady(HfMod* mod, HfEvent event, void* user)
     creek_write_difficulty(hf, mod, 1);
     creek_reapply_live_overrides(hf, mod);
     creek_filter_armory_table(hf_global_Armory(mod));
-    hf->set_status(mod, "Active: Malevelon Creek (Feb-Apr 1, 2024) v2.1.0");
-    hf->log(mod, "Malevelon Creek 2024 v2.1.0 (Patch 1.000.104) active.");
+    hf->set_status(mod, "Active: Malevelon Creek (Feb-Apr 1, 2024) v" CREEK_MOD_VERSION);
+    hf->log(mod, "Malevelon Creek 2024 v" CREEK_MOD_VERSION " (Patch 1.000.104) active.");
 }
 
 HF_MOD_EXPORT int hellforge_mod_init(const HfApi* hf, HfMod* mod)
