@@ -17,7 +17,8 @@ static const CreekSwapDef kCreekSwaps[] = {
 
 static int creek_preload_unit(const HfApi* hf, HfMod* mod, const char* name, uint64_t unit)
 {
-    HfEnemy preload = {sizeof(HfEnemy)};
+    HfEnemy preload = {0};
+    preload.size = sizeof(HfEnemy);
     preload.factions = HF_ENEMY_AUTOMATONS;
     preload.name = name;
     preload.unit = unit;
@@ -35,7 +36,8 @@ int creek_apply_roster_swaps(const HfApi* hf, HfMod* mod)
 
     size_t count = sizeof(kCreekSwaps) / sizeof(kCreekSwaps[0]);
     for (size_t i = 0; i < count; i++) {
-        HfEnemySwap swap = {sizeof(HfEnemySwap)};
+        HfEnemySwap swap = {0};
+        swap.size = sizeof(HfEnemySwap);
         swap.factions = HF_ENEMY_AUTOMATONS;
         swap.name = kCreekSwaps[i].name;
         swap.unit = kCreekSwaps[i].unit;
