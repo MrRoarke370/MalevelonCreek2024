@@ -55,6 +55,7 @@ Tunes `DifficultySettings` across difficulties 1–10 (and re-applies live on `H
 * **Roaming Patrol Intervals:** Reduced to `52.0s` on difficulties 7–10 (scaled `75.0s - 2.5s * level` on lower difficulties).
 * **Active Automaton Patrol Cap:** Raised to `48` on difficulties 7–10 (`24 + 2 * level` on difficulties 1–6).
 * **Traveller Cap:** Set to `0` (`traveller_cap = 0`) to prevent post-April 1 aerial/strider travellers.
+* **Note:** The Patch 1.000.104 patrol cadence and enemy-count changes target Automatons only, Terminid and Illuminate patrols are not affected.
 
 ### 3. Launch-Era Automaton Weapon Lethality (`src/creek_damage.c`)
 Adjusts `DamageInfo` rows to restore pre-nerf Automaton firepower and flinch impact (without altering player stratagem cooldowns, call-in times, or stratagem slots):
@@ -73,6 +74,7 @@ Reverts player weapons to their pre-April 2, 2024 stats (re-applied live via `se
 * **APW-1 Anti-Materiel Rifle:** `450` standard damage (`135` durable) *(pre-April 2 +30% buff)*.
 * **LAS-16 Sickle:** `55` standard damage (`5` durable).
 * **LAS-99 Quasar Cannon:** `5.0s` base cooldown (`10s` cycle time from its March 28, 2024 release).
+* **Note:** The Patch 1.000.104 weapon balance built into the mod, along with era-locked boosters and Armory filters, apply across all bot, bug, and squid planets and missions whenever the mod is toggled ON in HellForge (03 MODS).
 
 ### 5. Era-Locked Boosters & Armory Weapons/Throwables (`src/creek_arsenal.c`)
 Restricts selectable boosters and Armory weapons/grenades to items released on or before **April 1, 2024** (*Helldivers Mobilize!*, *Steeled Veterans*, and *Cutting Edge*; excludes *Democratic Detonation* and later updates):
